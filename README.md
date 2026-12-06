@@ -133,6 +133,26 @@ Issues and pull requests are welcome. Good first areas:
 
 Please never include real chat content, names or phone numbers in an issue or a test.
 
+### The chat data guard
+
+Because this tool handles private conversations, the repo checks itself for leaked chat data
+in three places: before each commit, before each push, and in CI on every push and pull
+request. Turn the local hooks on once after cloning:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The guard (`scripts/check_no_chat_data.py`) blocks exported chat files, media, databases,
+WhatsApp IDs and phone numbers. For a stronger local check, let it learn the names in your
+own WhatsApp, so it also catches a real name pasted into code or docs:
+
+```bash
+python3 scripts/check_no_chat_data.py --build-denylist
+```
+
+That list is saved in your home folder, outside the repo, and is never committed.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).

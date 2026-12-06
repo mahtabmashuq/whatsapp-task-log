@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: No private chat data in the repo
+        run: python3 scripts/check_no_chat_data.py
+      - name: Scripts compile on the oldest supported Python
+        run: python3 -m py_compile wa_task_log.py run_daily.py scripts/check_no_chat_data.py
+      - name: Command line starts
+        run: python3 wa_task_log.py --help

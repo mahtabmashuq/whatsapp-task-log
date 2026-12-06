@@ -1,0 +1,3 @@
+#!/bin/sh
+# Block commits that contain chat data. Enable with: git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/scripts/check_no_chat_data.py" --staged
