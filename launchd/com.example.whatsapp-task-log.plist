@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.whatsapp-task-log</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <!-- Edit: full path to run_daily.py -->
+        <string>/Users/YOU/whatsapp-task-log/run_daily.py</string>
+        <string>--out</string>
+        <!-- Edit: full path to the output folder -->
+        <string>/Users/YOU/Documents/whatsapp-task-log</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StartInterval</key>
+    <integer>1800</integer>
+    <key>StandardErrorPath</key>
+    <string>/tmp/whatsapp-task-log.err</string>
+</dict>
+</plist>

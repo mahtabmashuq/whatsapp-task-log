@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Never commit exported chats. The default output folder and common names:
+/whatsapp-task-log/
+/out/
+/output/
+_media/
+INDEX.md
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
