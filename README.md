@@ -124,7 +124,14 @@ copies that file to a temporary folder, reads it, and deletes the copy.
 
 ## Contributing
 
-Issues and pull requests are welcome. Good first areas:
+Issues and pull requests are welcome. You can work on this project without touching anyone's
+real chats: the tests build a small fake WhatsApp database with invented people.
+
+```bash
+python3 -m unittest discover tests
+```
+
+Good first areas:
 
 - Message types that show up as `[attachment or system event]` (reactions, polls, replies)
 - Incremental export for very large histories

@@ -25,8 +25,15 @@ import sys
 
 DENYLIST_PATH = os.path.expanduser("~/.whatsapp_task_log_denylist")
 
-# The only identifiers allowed to appear, used in README examples.
+# The only identifiers allowed to appear: the README example, plus invented ones for
+# test fixtures. US numbers of the form 555-01xx are reserved for fiction, and the
+# group ID pattern below does not occur in real WhatsApp data.
 ALLOWED_IDS = {"15551234567"}
+FICTIONAL_ID = re.compile(r"1\d{3}55501\d\d|1203630{8,}\d")
+
+
+def is_fictional(digits):
+    return digits in ALLOWED_IDS or bool(FICTIONAL_ID.fullmatch(digits))
 # Files allowed to show sample log lines (invented people only).
 DOC_FILES = {"README.md"}
 MAX_SAMPLE_LOG_LINES = 10
@@ -101,11 +108,11 @@ def check(staged):
         sample_lines = 0
         for n, line in enumerate(text.splitlines(), 1):
             for m in JID.finditer(line):
-                if m.group(1) not in ALLOWED_IDS:
+                if not is_fictional(m.group(1)):
                     problems.append(f"{path}:{n}: WhatsApp ID")
             for m in PHONE.finditer(DATE.sub(" ", line)):
                 digits = re.sub(r"\D", "", m.group(1))
-                if len(digits) >= 10 and digits not in ALLOWED_IDS:
+                if len(digits) >= 10 and not is_fictional(digits):
                     problems.append(f"{path}:{n}: looks like a phone number")
             if LOG_LINE.match(line) or EXPORT_HEADER.match(line):
                 sample_lines += 1

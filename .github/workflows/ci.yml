@@ -18,3 +18,5 @@ jobs:
         run: python3 -m py_compile wa_task_log.py run_daily.py scripts/check_no_chat_data.py
       - name: Command line starts
         run: python3 wa_task_log.py --help
+      - name: Tests (fake data only)
+        run: python3 -m unittest discover tests
