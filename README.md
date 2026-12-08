@@ -3,6 +3,8 @@
 Turn WhatsApp Desktop on macOS into a folder of plain markdown: one file per chat, plus an
 index of who is still waiting on a reply from you.
 
+https://github.com/user-attachments/assets/a044335a-508e-4014-bf75-4e0368f824b8
+
 If you run your work through WhatsApp, your to-do list is buried in hundreds of chats. This
 tool reads the local WhatsApp database and writes it out as text that you, `grep`, Obsidian or
 an AI assistant can actually work with.
