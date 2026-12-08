@@ -160,6 +160,10 @@ python3 scripts/check_no_chat_data.py --build-denylist
 
 That list is saved in your home folder, outside the repo, and is never committed.
 
+## Contact
+
+Questions, ideas or press: open an issue, or email contact@mahtabmashuq.com.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
